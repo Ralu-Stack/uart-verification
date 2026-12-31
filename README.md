@@ -23,7 +23,9 @@ I have two tests, and both check themselves:
 - `tb_transmitter.sv` sends all 256 possible bytes and checks each bit
 - `tb_uart.sv` connects the transmitter to the receiver and makes sure all 256 bytes come out the same. It also checks that the receiver ignores noise and catches a bad stop bit
 
-I also broke the design on purpose to make sure the tests notice. When I made the receiver save the bits backwards, 240 bytes failed. The other 16 are the same both ways.
+I also broke the design on purpose to make sure the tests notice. When I made the receiver save the bits backwards, 240 bytes failed. The other 16 are the same both ways. 
+
+![Bits saved backwards](screenshots/bit_order_bug.png)
 
 My favourite bug was a missing default case in the transmitter. It made the stop bit wrong on exactly half the bytes. I wrote about it in the [bug log](docs/bug_log.md).
 
